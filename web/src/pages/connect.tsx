@@ -22,6 +22,7 @@ export function useSignedIn() {
   const me = useMe()
   useEffect(() => {
     if (me.data !== null) return
+    if (location.pathname === '/sign-in') return
     returnTo.set(location.pathname + location.search)
     navigate({ to: '/sign-in', replace: true })
   }, [me.data, navigate])
